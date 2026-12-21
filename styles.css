@@ -31,6 +31,7 @@ body {
 }
 .appbar-title { font-size: 24px; font-weight: 700; letter-spacing: .3px; }
 .appbar-sub { font-size: 13px; opacity: .9; }
+.appbar-owner { font-size: 13px; margin-top: 3px; opacity: .95; letter-spacing: .3px; }
 
 main { max-width: 560px; margin: 0 auto; padding: 12px; }
 
@@ -131,7 +132,8 @@ input[type="text"]:focus { outline: none; border-color: var(--green); box-shadow
   color: #222;
 }
 .slip-top { height: 6px; background: var(--green); margin: 0 -18px 16px; border-bottom: 2px solid var(--green); box-shadow: 0 3px 0 #fff, 0 4px 0 var(--green); }
-.slip-shop { text-align: center; color: var(--green); font-weight: 800; font-size: 28px; margin: 10px 0 12px; letter-spacing: .5px; }
+.slip-shop { text-align: center; color: var(--green); font-weight: 800; font-size: 28px; margin: 10px 0 2px; letter-spacing: .5px; }
+.slip-owner { text-align: center; color: var(--green); font-weight: 600; font-size: 15px; margin: 0 0 12px; letter-spacing: .3px; }
 .slip-head { display: flex; justify-content: space-between; gap: 10px; color: var(--green); font-weight: 700; font-size: 18px; }
 .slip-head .ink { border-bottom: 1.5px dotted var(--green); padding: 0 6px; min-width: 60px; display: inline-block; text-align: center; }
 .slip-cust { margin-top: 12px; color: var(--green); font-weight: 600; font-size: 17px; word-break: break-word; }

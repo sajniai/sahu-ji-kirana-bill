@@ -52,7 +52,7 @@
     return isNaN(n) || n < 1 ? 1 : n;
   }
   function billText(b) {
-    var lines = ['साहू जी किराना', 'क्रं. ' + b.billNo + '        दिनांक ' + b.date];
+    var lines = ['साहू जी किराना', 'प्रो. Deepak Sahu · मो. 7000046070', 'क्रं. ' + b.billNo + '        दिनांक ' + b.date];
     if (b.customer) lines.push('ग्राहक: ' + b.customer);
     lines.push('');
     b.items.forEach(function (it) {
@@ -353,7 +353,7 @@
   function drawBill(b) {
     var W = 1000, pad = 60;
     var rowH = 70;
-    var H = 470 + b.items.length * rowH + 120;
+    var H = 520 + b.items.length * rowH + 120;
     var c = el.canvas;
     var scale = 2;
     c.width = W * scale; c.height = H * scale;
@@ -369,8 +369,10 @@
     ctx.fillStyle = GREEN; ctx.textAlign = 'center';
     ctx.font = 'bold 64px ' + FONT;
     ctx.fillText('साहू जी किराना', W / 2, 110);
+    ctx.font = '600 32px ' + FONT;
+    ctx.fillText('प्रो. Deepak Sahu  ·  मो. 7000046070', W / 2, 160);
 
-    var y = 185;
+    var y = 235;
     ctx.font = 'bold 38px ' + FONT;
     ctx.textAlign = 'left';
     ctx.fillText('क्रं.', pad, y);
