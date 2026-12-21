@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b7a34">
+  <meta name="description" content="साहू जी किराना - बिल जनरेटर">
+  <title>साहू जी किराना · बिल</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b7a34'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E0%A4%B8%E0%A4%BE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="appbar no-print">
+    <div class="appbar-title">साहू जी किराना</div>
+    <div class="appbar-sub">Sahu Ji Kirana · बिल</div>
+  </header>
+
+  <main>
+    <!-- ======== FORM VIEW ======== -->
+    <section id="formView" class="view no-print">
+      <div id="editingBanner" class="banner" hidden>
+        पुराना बिल बदल रहे हैं · Editing saved bill <span id="editingNo"></span>
+      </div>
+
+      <div class="card">
+        <div class="row2">
+          <label class="field">
+            <span class="lbl">क्रं. / Bill No.</span>
+            <input id="billNo" type="text" inputmode="numeric" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lbl">दिनांक / Date</span>
+            <input id="billDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off">
+          </label>
+        </div>
+        <label class="field">
+          <span class="lbl">ग्राहक का नाम / Customer Name</span>
+          <input id="custName" type="text" autocomplete="off" enterkeyhint="next" placeholder="नाम लिखें">
+        </label>
+      </div>
+
+      <div class="card" id="entryCard">
+        <div class="card-title" id="entryTitle">सामान जोड़ें / Add Item</div>
+        <label class="field">
+          <span class="lbl">Item / सामान</span>
+          <input id="itemName" type="text" autocomplete="off" enterkeyhint="next" placeholder="जैसे Toor, मीरची" list="itemSuggest">
+          <datalist id="itemSuggest"></datalist>
+        </label>
+        <div class="row2">
+          <label class="field">
+            <span class="lbl">Quantity (kg)</span>
+            <input id="itemQty" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="जैसे 0.5, 1, 2.5">
+          </label>
+          <label class="field">
+            <span class="lbl">Rate (₹/kg)</span>
+            <input id="itemRate" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="जैसे 100">
+          </label>
+        </div>
+        <div class="live">
+          <span>रकम / Amount</span>
+          <strong id="liveAmount">₹0</strong>
+        </div>
+        <div class="entry-actions">
+          <button type="button" id="cancelEditItem" class="btn btn-ghost" hidden>रद्द / Cancel</button>
+          <button type="button" id="addItem" class="btn btn-primary btn-block">＋ जोड़ें / Add Item</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">जोड़े गए सामान / Items <span id="itemCount" class="count"></span></div>
+        <div id="itemsEmpty" class="empty">अभी कोई सामान नहीं जोड़ा गया।</div>
+        <ul id="itemsList" class="items"></ul>
+        <div class="running-total">
+          <span>कुल / Total</span>
+          <strong id="runningTotal">₹0/-</strong>
+        </div>
+      </div>
+
+      <button type="button" id="generateBtn" class="btn btn-generate btn-block">बिल बनाएं / Generate Bill</button>
+
+      <details class="card history" id="historyBox">
+        <summary>पुराने बिल / Recent Bills <span id="historyCount" class="count"></span></summary>
+        <div id="historyEmpty" class="empty">अभी कोई बिल सेव नहीं हुआ।</div>
+        <ul id="historyList" class="history-list"></ul>
+        <button type="button" id="clearHistory" class="btn btn-ghost btn-small" hidden>सभी हटाएं / Clear all</button>
+      </details>
+    </section>
+
+    <!-- ======== BILL VIEW ======== -->
+    <section id="billView" class="view" hidden>
+      <div id="billSlip" class="slip" aria-label="Bill">
+        <div class="slip-top"></div>
+        <div class="slip-shop">साहू जी किराना</div>
+        <div class="slip-head">
+          <div>क्रं. <span id="slipNo" class="ink"></span></div>
+          <div>दिनांक <span id="slipDate" class="ink"></span></div>
+        </div>
+        <div class="slip-cust">ग्राहक / Name: <span id="slipCust" class="ink"></span></div>
+        <div class="slip-cols">
+          <span>सामान / Item</span><span>मात्रा</span><span>दर</span><span>रकम</span>
+        </div>
+        <div id="slipItems" class="slip-items"></div>
+        <div class="slip-divider"></div>
+        <div class="slip-total-row">
+          <span class="slip-total-lbl">कुल / Total</span>
+          <span id="slipTotal" class="slip-total ink"></span>
+        </div>
+        <div class="slip-thanks">धन्यवाद · फिर पधारें</div>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" id="downloadBtn" class="btn btn-primary">⬇ इमेज सेव / Download</button>
+        <button type="button" id="shareBtn" class="btn btn-share">↗ शेयर / Share</button>
+        <button type="button" id="printBtn" class="btn btn-secondary">🖨 प्रिंट / Print</button>
+        <button type="button" id="editBtn" class="btn btn-secondary">✎ बदलें / Edit</button>
+        <button type="button" id="newBillBtn" class="btn btn-generate span2">＋ नया बिल / New Bill</button>
+        <button type="button" id="backBtn" class="btn btn-ghost span2">← वापस / Back to form</button>
+      </div>
+      <div id="imgPreviewWrap" class="img-preview no-print" hidden>
+        <p>इमेज को दबाकर रखें और "Save image" चुनें · Long-press the image to save</p>
+        <img id="imgPreview" alt="Bill image">
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+  <canvas id="billCanvas" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
