@@ -34,3 +34,12 @@ Everything is stored only in the browser's `localStorage` on the phone (`sjk_nex
 - `index.html`: page structure
 - `styles.css`: mobile-first styling, paper-slip bill design, print styles
 - `app.js`: bill logic, localStorage, canvas PNG rendering, sharing
+
+## Install on your phone
+
+The app is an installable Progressive Web App (PWA). Once installed, it opens full-screen from its own home-screen icon and works offline.
+
+- **Android (Chrome):** open the live link, then tap **📲 Install App · इंस्टॉल करें** in the green header, or use Chrome's menu → **Install app** / **Add to Home screen**.
+- **iPhone (Safari):** open the live link in Safari, tap **Share** (⬆️), then **Add to Home Screen**. A short hint in the app explains these steps.
+
+`sw.js` caches the app files. It tries the network first for the page, CSS and JS, so updates show up automatically when online, and it falls back to the cached copy when offline. Bills stay in `localStorage` on the phone.

@@ -533,6 +533,59 @@
     renderHistory();
   });
 
+
+  // ---------- PWA: install button + offline service worker ----------
+  (function setupPwa() {
+    var installBtn = $('installBtn');
+    var deferredPrompt = null;
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!standalone) installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      p.prompt();
+      if (p.userChoice && p.userChoice.then) {
+        p.userChoice.then(function (choice) {
+          if (!choice || choice.outcome !== 'accepted') installBtn.hidden = false;
+        }).catch(function () {});
+      }
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      toast('ऐप इंस्टॉल हो गया / App installed');
+    });
+
+    // iPhone/iPad Safari: no install prompt exists, so show a short hint
+    var hint = $('iosInstallHint');
+    var ua = navigator.userAgent;
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    var hintDismissed = lsGet('sjk_ios_hint_dismissed', false);
+    if (isIOS && isSafari && !standalone && !hintDismissed) hint.hidden = false;
+    $('iosHintClose').addEventListener('click', function () {
+      hint.hidden = true;
+      lsSet('sjk_ios_hint_dismissed', true);
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      var register = function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (err) {
+          console.warn('Service worker registration failed', err);
+        });
+      };
+      if (document.readyState === 'complete') register();
+      else window.addEventListener('load', register);
+    }
+  })();
+
   // ---------- init ----------
   resetForm();
   renderSuggest();

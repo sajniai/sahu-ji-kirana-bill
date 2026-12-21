@@ -6,7 +6,13 @@
   <meta name="theme-color" content="#1b7a34">
   <meta name="description" content="साहू जी किराना - बिल जनरेटर">
   <title>साहू जी किराना · बिल</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b7a34'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E0%A4%B8%E0%A4%BE%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sahu Kirana">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,11 +20,17 @@
     <div class="appbar-title">साहू जी किराना</div>
     <div class="appbar-sub">Sahu Ji Kirana · बिल</div>
     <div class="appbar-owner">Deepak Sahu · मो. 7000046070</div>
+    <button type="button" id="installBtn" class="install-btn" hidden>📲 Install App · इंस्टॉल करें</button>
   </header>
 
   <main>
     <!-- ======== FORM VIEW ======== -->
     <section id="formView" class="view no-print">
+      <div id="iosInstallHint" class="banner ios-hint" hidden>
+        📲 फ़ोन में इंस्टॉल करें: नीचे <b>Share</b> (⬆️) दबाएं → <b>Add to Home Screen</b> चुनें<br>
+        <span class="hint-en">To install: tap Share → Add to Home Screen</span>
+        <button type="button" id="iosHintClose" class="hint-close" aria-label="Close">✕</button>
+      </div>
       <div id="editingBanner" class="banner" hidden>
         पुराना बिल बदल रहे हैं · Editing saved bill <span id="editingNo"></span>
       </div>

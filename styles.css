@@ -184,3 +184,18 @@ input[type="text"]:focus { outline: none; border-color: var(--green); box-shadow
   .slip { box-shadow: none; border: none; margin: 0; min-height: 0; }
   #billView[hidden] { display: none !important; }
 }
+
+/* ===== Install button & iOS hint ===== */
+.install-btn {
+  margin-top: 10px; font: inherit; font-size: 15px; font-weight: 700;
+  min-height: 42px; padding: 8px 16px; border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,.85); background: #fff; color: var(--green-dark);
+  cursor: pointer; touch-action: manipulation;
+}
+.install-btn:active { transform: scale(.98); }
+.ios-hint { position: relative; padding-right: 44px; }
+.hint-en { font-size: 13px; opacity: .85; }
+.hint-close {
+  position: absolute; right: 6px; top: 6px; width: 36px; height: 36px;
+  border: none; background: transparent; font-size: 18px; color: #7a5a00; cursor: pointer;
+}
